@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Pra Você ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 100px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    p {
+      font-size: 22px;
+      max-width: 700px;
+      margin: 20px auto;
+      transition: 0.5s;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4b7d;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe3ea;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="titulo">Oi Princesa ❤️</h1>
+
+    <p id="texto"></p>
+
+    <button id="btn" onclick="proximo()">Quer ver mais, pode clicar mb</button>
+
+    <audio id="musica" loop>
+      <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const textos = [
+
+      "Meu amor, eu me sinto muito feliz com você na minha vida, eu te amo demais mesmo, quero que você veja esse site sempre que precisar ou que quiser, tá bem neném? ❤️",
+
+      "Eu amo imaginar um futuro contigo, amo imaginar ser feliz contigo, cada dia me sinto melhor com você, você é muito importante pra mim! É uma pessoa incrível, perfeita pra mim, perfeita no modo de agir, perfeita em tudo que envolva você pra mim é inexplicável, entende? Você é tão lindinha, pura, não no sentido de não saber safadeza, e sim no seu jeitinho de ser, você é pura mesmo, e eu sou muito grato por você me escolher todos os dias e me escolher desde o início, obrigado tá princesa? 💖",
+
+      "Eu sonho com seu sorriso todos os dias, amo tanto seu olhar também, amo o fato de cada sorriso que você dá pra mim, me sinto muito feliz por isso, eu fico viajando imaginando coisas que envolvam você, e sempre é muito bom fazer isso, você me entende né, já que também é assim hihi... E amor a coisa que mais queria na vida é sentir seu toque, brincar com você, te abraçar e tudo mais, eu tenho fé que um dia a gente vai viver isso tudo juntos um do outro ❤️",
+
+      "Eu te acho perfeita do jeito que você é, a mais bela mulher que já conheci e afirmo que será assim pro resto da minha vida, você tá cravada no meu coração, e nunca vai sair, nunca mesmo!! Você é meu destino, e minha grande sorte na vida, além de dinheiro, bens materiais, te acho a coisa mais importante do mundo inteiro, meu amor, nada importa se você estiver sempre comigo, prometo que vai ser sempre assim tá? TE AMOOOOOOOO ❤️❤️❤️",
+
+      "Eu sou verdadeiramente apaixonado na menina que você é, e se for pra falar de porcentagem, passaria de milhões e milhões, o fato de ter você é a alegria do meu coração, necessária como o sangue que corre nas minhas veias, basta pensar e admirar você pra entender que eu sou o mais sortudo nesse mundo, seu jeitinho, suas manias, suas brincadeiras, sua risada besta, é só observar isso pra entender que sou feliz com você de verdade, eu mudei por você, e mudarei muito mais, pra ser o homem que você merece e ser o homem que merece a mulher que você é! ❤️",
+
+      "Perdi o medo de ser eu mesmo 100% e te perder, e agora tenho medo de não ser eu 100% e te perder por isso, você me tornou alguém seguro do amor que sinto e te entrego cada vez mais, eu perdi o medo de amar 100%, você é minha princesinha, meu anjo, meu tudo, e isso que importa né amor? Desculpa as brigas, desculpa o modo de agir às vezes, desculpa tudo que cause conflito entre nós, eu tento sempre ser o melhor pra você também 💞",
+
+      "E sabe o que eu mais gosto? É que com você eu posso ser eu mesmo de verdade, sem medo, sem pensar demais… só sendo eu. E mesmo assim você continua aqui comigo, e isso vale mais que qualquer coisa nesse mundo 💞",
+
+      "Às vezes eu paro e penso em tudo que a gente já viveu, nas conversas, nos momentos… e percebo que você não é só alguém especial, você é única pra mim. E eu não trocaria isso por nada, nada mesmo ❤️",
+
+      "Espero que você tenha gostado ❤️ Esse texto é pra ser tipo uma cartinha pra sempre, que você possa ler quando quiser sabe? Hihi, tá gostando? Na verdade esse é o último, falei tanto né? Mas é isso, é pra te dar um conforto, sei lá sabe? Gosto muito de você e tive vontade de fazer algo assim, e você merece né? Eu já pensei em fazer há tempos, mas não sabia por onde começar hihi, então foi isso, espero que tenha gostado mesmo, eu te amo muito de verdade 💖"
+
+    ];
+
+    let i = 0;
+
+    function proximo() {
+      const p = document.getElementById("texto");
+      const titulo = document.getElementById("titulo");
+
+      p.style.opacity = 0;
+
+      setTimeout(() => {
+        p.innerText = textos[i];
+        p.style.opacity = 1;
+        i++;
+
+        if (i > 1) {
+          titulo.innerText = "Te amo ❤️";
+        }
+
+        if (i === 3) {
+          document.getElementById("musica").play();
+        }
+
+        if (i >= textos.length) {
+          document.getElementById("btn").innerText = "Fim ❤️";
+          document.getElementById("btn").disabled = true;
+        } else {
+          document.getElementById("btn").innerText = "Próximo ❤️";
+        }
+
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
